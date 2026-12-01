@@ -5,6 +5,12 @@ import SEO from '../components/SEO'
 import { shapewearProduct as product, isPurchasable } from '../data/shapewearProduct'
 import { trackShapewearEvent } from '../lib/shapewearAnalytics'
 
+const launchStyles = [
+  { id: '1601449134218', name: 'Seamless Low-Back Bodysuit', detail: 'A low-back silhouette with a brief-cut leg.' },
+  { id: '1601679443655', name: 'Open-Gusset Bodysuit', detail: 'A backless silhouette with a bathroom-access opening.' },
+  { id: '1119781049', name: 'Tummy-Control Bodysuit', detail: 'A shaping bodysuit with fit details coming soon.' },
+]
+
 const sans = 'Helvetica Neue, Arial, sans-serif'
 const serif = 'Georgia, serif'
 const ink = '#302E2B'
@@ -59,14 +65,43 @@ export default function ShapewearPage() {
             </p>
             <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-3">
               <a href={contactHref('Shapewear launch updates')} style={primaryBtn}>Email me at launch</a>
-              <a href="#size-guide" style={secondaryBtn}>See the size guide</a>
+              <a href={purchasable ? "#size-guide" : "#collection"} style={secondaryBtn}>{purchasable ? "See the size guide" : "Explore the styles"}</a>
             </div>
           </div>
         </section>
 
+        {!purchasable && (
+          <section id="collection" aria-labelledby="collection-title" className="max-w-6xl mx-auto px-5 sm:px-6 pb-16 scroll-mt-28">
+            <h2 id="collection-title" style={sectionTitle} className="text-3xl mb-6">The shapewear collection</h2>
+            <div className="grid sm:grid-cols-3 gap-4">
+              {launchStyles.map(style => (
+                <article key={style.id} className="flex flex-col items-start p-6" style={{ background: '#FFFDF9', border: `1px solid ${line}` }}>
+                  <h3 style={subTitle}>{style.name}</h3>
+                  <p style={help} className="mb-5 flex-1">{style.detail} Size guide and pricing coming soon.</p>
+                  <a style={secondaryBtn} href={contactHref(`Launch updates: ${style.name} (${style.id})`)}>Get launch updates</a>
+                </article>
+              ))}
+            </div>
+          </section>
+        )}
+
         {/* Product detail */}
         <section aria-labelledby="product-detail-title" className="px-5 sm:px-6 pb-16 md:pb-24">
           <div className="max-w-6xl mx-auto grid md:grid-cols-2 gap-8 md:gap-12">
+            {!purchasable ? (
+              <figure>
+                <img
+                  src="/images/shapewear/concept.webp"
+                  alt="Shapewear bodysuit concepts in black, mocha, and sand"
+                  width="1672"
+                  height="941"
+                  className="w-full h-auto block"
+                />
+                <figcaption style={help} className="mt-2">
+                  AI-generated concept imagery. Final design and colors are pending.
+                </figcaption>
+              </figure>
+            ) : (
             <div className="grid grid-cols-2 gap-3" role="list" aria-label="Product photos">
               {product.media.map((m, i) => (
                 <div key={m.id} role="listitem" className={i === 0 ? 'col-span-2' : ''}>
@@ -76,6 +111,8 @@ export default function ShapewearPage() {
                 </div>
               ))}
             </div>
+
+            )}
 
             <div>
               <p style={eyebrow}>{product.category}</p>
