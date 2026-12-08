@@ -19,7 +19,6 @@ export default function Footer() {
           <div className="md:col-span-1">
             <div className="mb-4">
               <p style={{ fontFamily: 'Georgia, serif', color: '#FAFAF8', letterSpacing: '0.15em', fontSize: '16px' }} className="uppercase">Lion Elite Beauty</p>
-              <p style={{ color: '#C9A96E', fontFamily: 'Helvetica Neue, Arial, sans-serif', letterSpacing: '0.2em', fontSize: '10px' }} className="uppercase mt-1">Powered by Lion Elite Wellness</p>
             </div>
             <p style={{ fontFamily: 'Helvetica Neue, Arial, sans-serif', color: '#8A8A8A', fontSize: '13px', lineHeight: '1.8', marginTop: '16px' }}>
               Personalized coaching, practical guidance and ongoing accountability to help you work toward your goals.

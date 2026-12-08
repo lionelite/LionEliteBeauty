@@ -23,7 +23,6 @@ export default function Navbar() {
       <div className="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
         <Link to="/" style={{ textDecoration: 'none' }}>
           <span style={{ fontFamily: 'Georgia, serif', color: '#302E2B', letterSpacing: '.14em', fontSize: '18px', textTransform: 'uppercase', display: 'block' }}>Lion Elite Beauty</span>
-          <span style={{ color: '#B1976E', letterSpacing: '.18em', fontSize: '9px', textTransform: 'uppercase' }}>Powered by Lion Elite Wellness</span>
         </Link>
 
         <div className="hidden lg:flex items-center gap-7">
