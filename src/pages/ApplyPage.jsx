@@ -24,6 +24,7 @@ const programs = [
   { value: 'longevity', label: 'Longevity & Anti-Aging', accent: '#7A9FBF' },
   { value: 'skin', label: 'Skin Improvement', accent: '#C9A96E' },
   { value: 'general', label: 'General Wellness', accent: '#8A9E85' },
+  { value: 'mastermind', label: 'Miami Mastermind', accent: '#C9A96E' },
 ]
 
 const initialForm = {
@@ -279,7 +280,7 @@ export default function ApplyPage() {
               <h2 style={{ fontFamily: 'Georgia, serif', color: '#2A2A2A', fontSize: '1.4rem', lineHeight: '1.3', marginBottom: '12px' }}
                 className="font-normal">Book a consultation call directly.</h2>
               <p style={{ fontFamily: 'Helvetica Neue, Arial, sans-serif', color: '#6A6A6A', fontSize: '14px', lineHeight: '1.8', marginBottom: '24px' }}>
-                Skip the wait — schedule a 20-minute call and we'll walk through your goals and the right protocol for you.
+                Skip the wait — schedule a 20-minute call and we'll walk through your goals and {form.goal === 'mastermind' ? 'whether the Miami Mastermind is the right fit for you.' : 'the right protocol for you.'}
               </p>
               <a href="https://calendly.com/a-ringfield-trustetc" target="_blank" rel="noopener noreferrer"
                 style={{ display: 'inline-block', backgroundColor: '#C9A96E', color: '#000', fontFamily: 'Helvetica Neue, Arial, sans-serif', fontSize: '12px', letterSpacing: '0.2em', padding: '16px 40px', textDecoration: 'none' }}
@@ -288,7 +289,8 @@ export default function ApplyPage() {
               </a>
             </div>
 
-            {/* ── VIP Account ── */}
+            {/* ── VIP Account (peptide program tiers; not shown for Mastermind applicants) ── */}
+            {form.goal !== 'mastermind' && (
             <div style={{
               backgroundColor: '#FFFFFF', border: '1px solid #C9A96E33', padding: '40px',
               marginBottom: '32px', position: 'relative', overflow: 'hidden',
@@ -534,6 +536,7 @@ export default function ApplyPage() {
                 </>
               )}
             </div>
+            )}
 
             <Link to="/"
               style={{ fontFamily: 'Helvetica Neue, Arial, sans-serif', color: '#9A9A9A', fontSize: '12px', letterSpacing: '0.15em', textDecoration: 'none' }}

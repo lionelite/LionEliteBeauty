@@ -8,6 +8,7 @@ export default function Footer() {
     { label: 'Hair Program', href: '/programs/hair' },
     { label: 'Weight Program', href: '/programs/weight' },
     { label: 'Longevity Program', href: '/programs/longevity' },
+    { label: 'Miami Mastermind', href: '/mastermind' },
   ]
 
 
