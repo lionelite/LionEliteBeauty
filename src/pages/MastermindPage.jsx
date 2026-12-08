@@ -84,6 +84,10 @@ export default function MastermindPage() {
               </span>
             ))}
           </div>
+          <p style={{ fontFamily: 'Georgia, serif', color: '#2A2A2A', fontSize: '2rem', marginBottom: '6px' }}>$15,000</p>
+          <p style={{ fontFamily: sans, color: '#8A8A8A', fontSize: '12px', letterSpacing: '0.08em', marginBottom: '28px' }}>
+            Program investment · Flexible monthly payment options available for those who qualify
+          </p>
           <Link to="/apply?program=mastermind" style={primaryBtn} className="uppercase hover:opacity-90 transition-opacity">
             Apply for the Mastermind →
           </Link>
@@ -163,10 +167,14 @@ export default function MastermindPage() {
         <div className="max-w-3xl mx-auto px-6 text-center">
           <p style={eyebrow} className="uppercase">How to join</p>
           <h2 style={h2} className="font-normal">Enrollment is by application</h2>
+          <div style={{ backgroundColor: '#FFFFFF', border: '1px solid #EDE4D8', padding: '28px', margin: '0 auto 28px', maxWidth: '420px' }}>
+            <p style={{ ...eyebrow, marginBottom: '8px' }} className="uppercase">Program investment</p>
+            <p style={{ fontFamily: 'Georgia, serif', color: '#2A2A2A', fontSize: '2.4rem', lineHeight: '1.1', marginBottom: '8px' }}>$15,000</p>
+            <p style={{ fontFamily: sans, color: '#6A6A6A', fontSize: '13px', lineHeight: '1.7' }}>Flexible monthly payment options available for those who qualify.</p>
+          </div>
           <p style={{ ...bodyText, marginBottom: '32px' }}>
             Spots are limited so every member gets real attention. Submit a short application and our team will reach
-            out personally with dates, format, enrollment details and payment options, including flexible monthly
-            payment plans for those who qualify.
+            out personally with dates, format and enrollment details.
           </p>
           <div style={{ display: 'flex', gap: '14px', justifyContent: 'center', flexWrap: 'wrap' }}>
             <Link to="/apply?program=mastermind" style={primaryBtn} className="uppercase hover:opacity-90 transition-opacity">
