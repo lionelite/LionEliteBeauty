@@ -6,6 +6,8 @@ import SEO from '../components/SEO'
 
 const sans = 'Helvetica Neue, Arial, sans-serif'
 const gold = '#C9A96E'
+const standardPrice = '$15,000 USD'
+const seller = 'Lion Elite Beauty LLC'
 
 const pillars = [
   {
@@ -74,7 +76,7 @@ export default function MastermindPage() {
           </h1>
           <div style={{ width: '48px', height: '1px', backgroundColor: gold, margin: '0 auto 28px' }} />
           <p style={{ fontFamily: sans, color: '#6A6A6A', fontSize: '16px', lineHeight: '1.9', maxWidth: '580px', margin: '0 auto 36px' }}>
-            An immersive coaching experience in Miami for people ready to grow on social media, build a personal brand,
+            A six-month coaching program with live workshops in Miami for people ready to grow on social media, build a personal brand,
             learn how to monetize it, and become healthier, stronger and more focused in mind, body and soul.
           </p>
           <div style={{ display: 'flex', gap: '12px', justifyContent: 'center', flexWrap: 'wrap', marginBottom: '40px' }}>
@@ -84,9 +86,9 @@ export default function MastermindPage() {
               </span>
             ))}
           </div>
-          <p style={{ fontFamily: 'Georgia, serif', color: '#2A2A2A', fontSize: '2rem', marginBottom: '6px' }}>$15,000</p>
+          <p style={{ fontFamily: 'Georgia, serif', color: '#2A2A2A', fontSize: '2rem', marginBottom: '6px' }}>{standardPrice}</p>
           <p style={{ fontFamily: sans, color: '#8A8A8A', fontSize: '12px', letterSpacing: '0.08em', marginBottom: '28px' }}>
-            Program investment · Flexible monthly payment options available for those who qualify
+            Standard one-time program price · Sold by {seller}
           </p>
           <Link to="/apply?program=mastermind" style={primaryBtn} className="uppercase hover:opacity-90 transition-opacity">
             Apply for the Mastermind →
@@ -168,13 +170,13 @@ export default function MastermindPage() {
           <p style={eyebrow} className="uppercase">How to join</p>
           <h2 style={h2} className="font-normal">Enrollment is by application</h2>
           <div style={{ backgroundColor: '#FFFFFF', border: '1px solid #EDE4D8', padding: '28px', margin: '0 auto 28px', maxWidth: '420px' }}>
-            <p style={{ ...eyebrow, marginBottom: '8px' }} className="uppercase">Program investment</p>
-            <p style={{ fontFamily: 'Georgia, serif', color: '#2A2A2A', fontSize: '2.4rem', lineHeight: '1.1', marginBottom: '8px' }}>$15,000</p>
-            <p style={{ fontFamily: sans, color: '#6A6A6A', fontSize: '13px', lineHeight: '1.7' }}>Flexible monthly payment options available for those who qualify.</p>
+            <p style={{ ...eyebrow, marginBottom: '8px' }} className="uppercase">Standard one-time program price</p>
+            <p style={{ fontFamily: 'Georgia, serif', color: '#2A2A2A', fontSize: '2.4rem', lineHeight: '1.1', marginBottom: '8px' }}>{standardPrice}</p>
+            <p style={{ fontFamily: sans, color: '#6A6A6A', fontSize: '13px', lineHeight: '1.7' }}>Sold by {seller}. Your written enrollment offer will show your final price before you pay.</p>
           </div>
           <p style={{ ...bodyText, marginBottom: '32px' }}>
             Spots are limited so every member gets real attention. Submit a short application and our team will reach
-            out personally with dates, format and enrollment details.
+            out personally with workshop dates and enrollment details.
           </p>
           <div style={{ display: 'flex', gap: '14px', justifyContent: 'center', flexWrap: 'wrap' }}>
             <Link to="/apply?program=mastermind" style={primaryBtn} className="uppercase hover:opacity-90 transition-opacity">
